@@ -41,6 +41,13 @@ const HOMEWORKS = [
     description: 'Analyze any categorical bivariate dataset (X, F). Compute marginal and conditional frequencies, expected counts, Pearson’s chi-square test, p-values and Cramér’s V; distinguish association from causation.',
     tags: ['Independence', 'Contingency table', 'Conditional probability', 'Chi-square', 'p-value', 'Cramér’s V'],
     url: 'homeworks/lesson-06/', short: 'X ⟂ F', mode: 'estimation', chapters: '01', accent: 'violet', artRef: 'INDEPENDENCE + χ²'
+  },
+  {
+    id: '07', topic: 'lesson7', eyebrow: 'LESSON 07 / LIMIT THEOREMS & BAYES',
+    title: 'Modes of Convergence & Bayesian Inference', summary: 'Two homeworks. LLN, CLT, square-root-n scaling and Bayes.',
+    description: 'Compare probability, almost sure, L² and distributional convergence; simulate sample means and the CLT. Then update priors using likelihoods, an intrusion detector and Beta–Binomial inference.',
+    tags: ['Convergence', 'LLN', 'CLT', 'Square-root-n', 'Bayes theorem', 'Prior', 'Likelihood', 'Posterior'],
+    url: 'homeworks/lesson-07/', short: '√n · P', mode: 'estimation', chapters: '02', accent: 'mint', artRef: 'CONVERGENCE + BAYES'
   }
 ];
 
