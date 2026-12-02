@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="Statistics.Lab Lesson 08: correlation, both least-squares regression lines, the signed geometric-mean identity and proof that independence implies zero correlation. An interactive two-variable dataset lab.">
+  <title>Lesson 08 · Correlation &amp; Regression | Statistics Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="stats.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+  <header class="site-header"><div class="shell header-row">
+    <a class="brand" href="../../index.html" aria-label="Statistics Lab homepage"><span class="brand-mark">⌁</span><span class="brand-copy"><strong>STATISTICS<span class="brand-dot">.</span>LAB</strong><small>THE HOMEWORK ARCHIVE</small></span></a>
+    <nav class="main-nav" aria-label="Lesson navigation"><a href="../../index.html#homeworks">← Homeworks</a><a href="#foundations">Theory</a><a href="#interactive-lab">Live lab</a><a class="github" href="../../index.html#homeworks">Lesson library ↗</a></nav>
+  </div></header>
+  <main class="shell">
+    <section class="hero" id="top">
+      <div class="eyebrow"><span class="led"></span> STATISTICS · LECTURE 08 <span class="eyebrow-sep">/</span> ONE COMPLETE HOMEWORK</div>
+      <div class="hero-grid">
+        <div>
+          <h1>From correlation<br>to <span class="gradient-text">prediction.</span></h1>
+          <p class="hero-desc">What does it mean when two variables move together? Derive both regression lines, discover how their slopes encode Pearson's <em>r</em>, and understand why independence is much stronger than zero correlation.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#interactive-lab">Open the interactive lab <span>↗</span></a><a class="btn btn-ghost" href="#foundations">Explore the mathematics ↓</a></div>
+          <div class="identity"><span class="small-avatar">ST</span><span><strong>Samuele Tortora</strong><small>Student ID 2344522 · Sapienza University of Rome</small></span></div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-top"><span class="mono">LAB / 08 · CORRELATION + REGRESSION</span><span class="signal"><i></i> LIVE STATISTICS</span></div>
+          <svg class="hero-svg regression-preview" viewBox="0 0 510 290" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="regGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64e6da" stop-opacity=".2"/><stop offset="1" stop-color="#b5a1ff" stop-opacity=".04"/></linearGradient></defs>
+            <rect x="45" y="22" width="426" height="227" rx="8" fill="url(#regGlow)"/>
+            <g stroke="#34445b" stroke-width="1" opacity=".8"><path d="M45 67H471 M45 112H471 M45 157H471 M45 202H471 M116 22V249 M187 22V249 M258 22V249 M329 22V249 M400 22V249"/></g>
+            <path d="M46 224L463 45" stroke="#69e6db" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M46 245L463 27" stroke="#b6a0ff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="8 7"/>
+            <g fill="#d4f9f4" stroke="#69e6db" stroke-width="2"><circle cx="86" cy="215" r="6"/><circle cx="141" cy="180" r="6"/><circle cx="204" cy="176" r="6"/><circle cx="249" cy="135" r="6"/><circle cx="313" cy="142" r="6"/><circle cx="376" cy="85" r="6"/><circle cx="431" cy="62" r="6"/></g>
+            <g font-family="JetBrains Mono,monospace" font-size="11" fill="#adc2d7"><text x="45" y="12">Y</text><text x="471" y="270" text-anchor="end">X</text><text x="268" y="122" fill="#e6d5aa">●</text><text x="45" y="278">ρ / r → linear association</text></g>
+          </svg>
+          <div class="preview-footer l8-preview-footer"><div><span>CORRELATION</span><strong>−1 ≤ r ≤ +1</strong></div><div class="preview-center">⇄</div><div><span>REGRESSION</span><strong>Y | X · X | Y</strong></div></div>
+          <div class="visual-bottom"><span>OLS · TWO LEAST-SQUARES FITS</span><span class="visual-divider"></span><span>r² = b<sub>Y|X</sub>b<sub>X|Y</sub></span></div>
+        </div>
+      </div>
+      <div class="hero-metrics"><div><span>02</span><strong>Regression lines</strong><small>Two distinct prediction tasks</small></div><div><span>01</span><strong>Exact identity</strong><small>Signed geometric mean</small></div><div><span>100%</span><strong>Browser-based</strong><small>Editable datasets, no installation</small></div></div>
+    </section>
+
+    <div class="section-tabs" aria-label="Jump to a section"><a href="#foundations"><span>01</span> Correlation &amp; covariance</a><a href="#regression"><span>02</span> Derive both lines</a><a href="#geometric-identity"><span>03</span> Prove the identity</a><a href="#interactive-lab"><span>04</span> Live regression lab</a><a href="#independence"><span>05</span> Independence proof</a></div>
+
+    <section class="exercise-section" id="foundations">
+      <div class="section-heading"><span class="section-count">HOMEWORK / 08 · PART 01 · CORRELATION</span><h2>Do two variables <span class="gradient-text">move together?</span></h2><p>Correlation measures the direction and strength of a <strong>linear</strong> relationship. Covariance tells us whether deviations from the two means tend to have the same or opposite sign; Pearson correlation puts that relationship on a unit-free scale.</p></div>
+      <div class="theory-grid">
+        <article class="theory-card"><div class="theory-top"><span class="theory-icon cyan">Cov</span><span>THE RAW LINEAR CONNECTION</span></div><h3>Covariance</h3><div class="equation equation-small">Cov(X,Y) = E[(X−μ<sub>X</sub>)(Y−μ<sub>Y</sub>)]</div><p>Positive covariance: larger-than-average values of X often accompany larger-than-average Y. Negative covariance: they tend to move in opposite directions. Its value depends on measurement units.</p></article>
+        <article class="theory-card"><div class="theory-top"><span class="theory-icon violet">r</span><span>THE STANDARDIZED CONNECTION</span></div><h3>Pearson correlation</h3><div class="equation equation-small">ρ = Cov(X,Y) / (σ<sub>X</sub>σ<sub>Y</sub>)</div><p>For a dataset we estimate this with <strong>r = S<sub>xy</sub>/√(S<sub>xx</sub>S<sub>yy</sub>)</strong>. It ranges from −1 to +1, is symmetric in X and Y, and is defined only when both variables have nonzero variance.</p></article>
+      </div>
+      <div class="correlation-scale" aria-label="Pearson correlation ranges from minus one to plus one"><div class="scale-strip"><span>−1</span><span>−0.5</span><span>0</span><span>+0.5</span><span>+1</span></div><div class="scale-bar"></div><div class="scale-caption"><span>Perfect negative linear</span><span>No linear association</span><span>Perfect positive linear</span></div></div>
+      <div class="notice"><span class="notice-symbol">ⓘ</span><div><strong>Zero correlation does not mean independence.</strong> It only says the linear component of association vanishes. A curved or deterministic dependence can have r = 0. Correlation also does not establish causation.</div></div>
+    </section>
+
+    <section class="exercise-section" id="regression">
+      <div class="section-heading"><span class="section-count">HOMEWORK / 08 · PART 02 · LEAST SQUARES</span><h2>Two directions. <span class="gradient-text">Two optimizations.</span></h2><p>Regression predicts one variable using another. Because “predict Y from X” and “predict X from Y” minimize different errors, they give two different regression equations in general.</p></div>
+      <div class="theory-grid">
+        <article class="theory-card"><div class="theory-top"><span class="theory-icon cyan">Y|X</span><span>PREDICT Y GIVEN X</span></div><h3>Vertical residuals</h3><div class="equation equation-small">ŷ = a<sub>Y|X</sub> + b<sub>Y|X</sub>x</div><p>Choose the intercept <strong>a</strong> and slope <strong>b</strong> that minimize the sum of squared <em>vertical</em> errors: <strong>Q(a,b) = Σ[y<sub>i</sub> − (a + bx<sub>i</sub>)]²</strong>.</p><div class="chip-line"><span>b<sub>Y|X</sub> = S<sub>xy</sub>/S<sub>xx</sub></span><span>a<sub>Y|X</sub> = ȳ − b<sub>Y|X</sub>x̄</span></div></article>
+        <article class="theory-card"><div class="theory-top"><span class="theory-icon violet">X|Y</span><span>PREDICT X GIVEN Y</span></div><h3>Horizontal residuals</h3><div class="equation equation-small">x̂ = a<sub>X|Y</sub> + b<sub>X|Y</sub>y</div><p>Exchange the roles: choose <strong>a</strong> and <strong>b</strong> to minimize <strong>Σ[x<sub>i</sub> − (a + by<sub>i</sub>)]²</strong>, i.e., squared <em>horizontal</em> errors when drawn on X–Y axes.</p><div class="chip-line"><span>b<sub>X|Y</sub> = S<sub>xy</sub>/S<sub>yy</sub></span><span>a<sub>X|Y</sub> = x̄ − b<sub>X|Y</sub>ȳ</span></div></article>
+      </div>
+      <div class="derivation-panel">
+        <div class="derivation-title"><span class="micro">STEP-BY-STEP DERIVATION</span><h3>Solve the regression problem for a and b</h3><p>Start with the Y-on-X problem. The X-on-Y problem follows by swapping x and y.</p></div>
+        <div class="derivation-steps">
+          <div class="derivation-step"><span class="step-number">01</span><div><h4>Write the least-squares objective</h4><div class="equation equation-small">Q(a,b) = Σ<sub>i=1</sub><sup>n</sup>(y<sub>i</sub> − a − bx<sub>i</sub>)²</div><p>Each observation contributes its squared vertical distance from the candidate line.</p></div></div>
+          <div class="derivation-step"><span class="step-number">02</span><div><h4>Set both partial derivatives to zero</h4><div class="equation equation-small">∂Q/∂a = −2Σ(y<sub>i</sub>−a−bx<sub>i</sub>) = 0<br>∂Q/∂b = −2Σx<sub>i</sub>(y<sub>i</sub>−a−bx<sub>i</sub>) = 0</div><p>These are the <strong>normal equations</strong>. They demand that the residuals sum to zero and that their product with X also sums to zero.</p></div></div>
+          <div class="derivation-step"><span class="step-number">03</span><div><h4>Solve first for the intercept</h4><div class="equation equation-small">nȳ = na + bn x̄ &nbsp; ⇒ &nbsp; a = ȳ − bx̄</div><p>Therefore the fitted line must pass through the center of the data: <strong>(x̄,ȳ)</strong>.</p></div></div>
+          <div class="derivation-step"><span class="step-number">04</span><div><h4>Substitute to obtain the slope</h4><div class="equation equation-small">b Σ(x<sub>i</sub>−x̄)² = Σ(x<sub>i</sub>−x̄)(y<sub>i</sub>−ȳ)<br>⇒ &nbsp; b = S<sub>xy</sub> / S<sub>xx</sub></div><p>Provided <strong>S<sub>xx</sub> &gt; 0</strong>, this is the unique least-squares slope. Repeat with the variables exchanged to obtain the other regression line.</p></div></div>
+        </div>
+      </div>
+      <div class="formula-hero"><div><span class="micro">THE CENTERED SUMS</span><div class="big-equation l8-eqn">S<sub>xx</sub> · S<sub>xy</sub> · S<sub>yy</sub></div><p><strong>S<sub>xx</sub> = Σ(x<sub>i</sub> − x̄)²</strong>, <strong>S<sub>yy</sub> = Σ(y<sub>i</sub> − ȳ)²</strong>, <strong>S<sub>xy</sub> = Σ(x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ)</strong>. Sample covariance and variances divide these by n−1; that common factor cancels in slopes and correlation.</p></div><div class="formula-right"><span>AN IMPORTANT DISTINCTION</span><strong>ŷ(x) ≠ x̂(y)</strong><small>The inverse of the X-on-Y line is not normally the Y-on-X fit. Only a perfect linear relationship makes the two geometric lines coincide.</small></div></div>
+    </section>
+
+    <section class="exercise-section" id="geometric-identity">
+      <div class="section-heading"><span class="section-count">HOMEWORK / 08 · PART 03 · EXACT IDENTITY</span><h2>Where does <span class="gradient-text">r</span> hide?</h2><p>The product of the two ordinary least-squares slopes gives the squared Pearson correlation. The missing ingredient for the correlation itself is its sign.</p></div>
+      <div class="identity-panel"><div class="identity-formula"><span class="micro">MATHEMATICAL PROOF</span><div class="identity-large">b<sub>Y|X</sub> · b<sub>X|Y</sub> = <span>r²</span></div><div class="identity-chain">(S<sub>xy</sub>/S<sub>xx</sub>) · (S<sub>xy</sub>/S<sub>yy</sub>) = S<sub>xy</sub>²/(S<sub>xx</sub>S<sub>yy</sub>) = r²</div><p>Both denominators are positive, so both slopes have the same sign as S<sub>xy</sub>. Therefore their nonnegative geometric mean is <strong>|r|</strong>; to recover r for negative association we must restore the sign.</p></div><div class="identity-conclusion"><span>THE CORRECT SIGNED RELATION</span><strong>r = sgn(b<sub>Y|X</sub>) · √(b<sub>Y|X</sub>b<sub>X|Y</sub>)</strong><small>Also valid at r = 0 if sgn(0) = 0. Requires nonconstant X and Y.</small></div></div>
+      <div class="notice"><span class="notice-symbol">!</span><div><strong>Exam detail:</strong> saying simply “r equals the geometric mean” is incomplete whenever r &lt; 0. The ordinary square root is nonnegative. You must use the <strong>signed geometric mean</strong>, or state that the geometric mean is |r|.</div></div>
+    </section>
+
+    <section class="exercise-section" id="interactive-lab">
+      <div class="section-heading"><span class="section-count">HOMEWORK / 08 · PART 04 · JAVASCRIPT IMPLEMENTATION</span><h2>Test the mathematics <span class="gradient-text">on your data.</span></h2><p>Pick a dataset or paste any two-column numeric observations. Every calculation happens in your browser: means, centered sums, both fitted lines, r, r² and the signed geometric-mean verification.</p></div>
+      <div class="lab-panel">
+        <div class="panel-header"><div><span class="micro">INTERACTIVE REGRESSION LABORATORY</span><h3>Two-variable workbench</h3></div><span class="live-pill"><i></i> COMPUTED LOCALLY</span></div>
+        <div class="l8-workbench">
+          <div class="l8-data-panel"><label for="preset"><span class="l8-input-label">DATASET PRESET</span></label><select id="preset"><option value="positive">Study hours vs performance (positive)</option><option value="negative">Price vs demand (negative)</option><option value="nonlinear">Curved dependency (zero r)</option><option value="perfect">Perfect negative relationship</option><option value="custom">My custom dataset</option></select>
+            <label for="dataset"><span class="l8-input-label">OBSERVATIONS · TWO COLUMNS (X, Y)</span></label><textarea id="dataset" spellcheck="false" rows="10" aria-describedby="dataset-help" placeholder="x,y&#10;1,2&#10;2,4&#10;3,5"></textarea>
+            <p id="dataset-help" class="l8-help">One pair per line: <code>1,2</code> or <code>1;2</code> or <code>1 2</code>. Optional first-row header. Use a period for decimals. 3–200 pairs.</p>
+            <div class="action-buttons l8-actions"><button class="btn btn-primary" id="calculate" type="button">Calculate regression <span>↗</span></button><button class="btn btn-ghost" id="reset" type="button">Reset</button></div>
+            <p class="input-error" id="input-error" role="alert" hidden></p>
+          </div>
+          <div class="l8-plot-wrap"><div class="chart-head"><h4>Observed pairs &amp; least-squares lines</h4><span class="soft-tag" id="point-count">n = 6</span></div><div class="l8-legend"><span><i class="l8-key l8-key-points"></i> Observations</span><span><i class="l8-key l8-key-y"></i> Y on X</span><span><i class="l8-key l8-key-x"></i> X on Y</span><span><i class="l8-key l8-key-centroid"></i> Centroid</span></div>
+            <svg id="regression-chart" class="l8-regression-chart" viewBox="0 0 680 400" role="img" aria-label="Scatter plot with both regression lines and data centroid"><title>Regression of Y on X and X on Y</title><desc>Automatically updated after data are calculated.</desc></svg>
+            <label class="l8-toggle"><input type="checkbox" id="show-residuals" checked> Show vertical residuals for Y on X</label>
+            <p class="chart-foot">Both lines are drawn on the same X–Y axes; the violet line depicts the equation x̂ = a + by, not an ordinary inverse of the cyan fit.</p>
+          </div>
+        </div>
+        <div class="metric-grid l8-metrics" aria-live="polite">
+          <div class="metric"><span>PEARSON CORRELATION</span><strong class="cyan-text" id="metric-r">—</strong><small id="r-label">Direction and linear strength</small></div>
+          <div class="metric"><span>Y ON X · SLOPE</span><strong id="metric-byx">—</strong><small>Increase in Y per unit X</small></div>
+          <div class="metric"><span>X ON Y · SLOPE</span><strong id="metric-bxy">—</strong><small>Increase in X per unit Y</small></div>
+          <div class="metric"><span>R² · Y ON X</span><strong class="violet-text" id="metric-r2">—</strong><small>Proportion of Y variation fitted</small></div>
+        </div>
+        <div class="l8-result-grid"><div class="l8-result-card"><span class="micro">Y ON X · REGRESSION EQUATION</span><div class="l8-result-equation" id="equation-y">ŷ = —</div><p>Minimizes Σ(y − ŷ)²: <span id="sse-y">—</span></p></div><div class="l8-result-card"><span class="micro purple-count">X ON Y · REGRESSION EQUATION</span><div class="l8-result-equation purple-equation" id="equation-x">x̂ = —</div><p>Minimizes Σ(x − x̂)²: <span id="sse-x">—</span></p></div></div>
+        <div class="l8-check" aria-live="polite"><div><span class="micro">VERIFY THE GEOMETRIC MEAN</span><div class="l8-check-formula" id="product-equation">b<sub>Y|X</sub>b<sub>X|Y</sub> = —</div></div><div><span class="micro">SIGNED SQUARE ROOT</span><div class="l8-check-formula" id="signed-root">sgn(b)√(b<sub>Y|X</sub>b<sub>X|Y</sub>) = —</div></div><span class="l8-check-status" id="check-status">—</span></div>
+        <div class="l8-summary" id="lab-interpretation" aria-live="polite">Select a dataset and calculate its regression models.</div>
+      </div>
+
+      <div class="subsection-header"><div><span class="micro">REPRODUCIBLE CALCULATIONS</span><h3>From observations to coefficients.</h3></div><span class="soft-tag">NO EXTERNAL JAVASCRIPT LIBRARIES</span></div>
+      <div class="metric-grid l8-sums" aria-live="polite"><div class="metric"><span>MEAN X</span><strong id="mean-x">—</strong><small>x̄</small></div><div class="metric"><span>MEAN Y</span><strong id="mean-y">—</strong><small>ȳ</small></div><div class="metric"><span>Sxx · X DISPERSION</span><strong id="sum-xx">—</strong><small>Σ(x−x̄)²</small></div><div class="metric"><span>Syy · Y DISPERSION</span><strong id="sum-yy">—</strong><small>Σ(y−ȳ)²</small></div><div class="metric"><span>Sxy · CO-MOVEMENT</span><strong id="sum-xy">—</strong><small>Σ(x−x̄)(y−ȳ)</small></div></div>
+      <div class="l8-calculation-strip" id="calculation-details" aria-live="polite">Compute the dataset to inspect the exact formula substitutions.</div>
+      <div class="table-wrap l8-table-wrap"><table><caption class="l8-table-caption">Centered observations and contributions to Sxx, Syy and Sxy</caption><thead><tr><th>Observation</th><th>X</th><th>Y</th><th>X − x̄</th><th>Y − ȳ</th><th>(X − x̄)²</th><th>(Y − ȳ)²</th><th>(X − x̄)(Y − ȳ)</th></tr></thead><tbody id="data-table"></tbody><tfoot id="data-foot"></tfoot></table></div>
+    </section>
+
+    <section class="exercise-section" id="independence">
+      <div class="section-heading"><span class="section-count">HOMEWORK / 08 · PART 05 · MATHEMATICAL PROOF</span><h2>Why independence implies <span class="gradient-text">uncorrelation.</span></h2><p>Statistical independence means knowing X tells us nothing about the distribution of Y. That is stronger than merely having no <em>linear</em> association.</p></div>
+      <div class="theory-grid">
+        <article class="theory-card"><div class="theory-top"><span class="theory-icon cyan">⊥</span><span>INDEPENDENCE</span></div><h3>The joint law factorizes</h3><div class="equation equation-small">p<sub>X,Y</sub>(x,y) = p<sub>X</sub>(x)p<sub>Y</sub>(y)</div><p>In the discrete case, replace densities with probabilities; in the continuous case, the displayed identity holds for joint and marginal densities when they exist. In full generality, independence is a statement about probabilities of events.</p></article>
+        <article class="theory-card"><div class="theory-top"><span class="theory-icon violet">0</span><span>UNCORRELATION</span></div><h3>Covariance vanishes</h3><div class="equation equation-small">Cov(X,Y) = E[XY] − E[X]E[Y] = 0</div><p>If both variables have finite, strictly positive variances, zero covariance is equivalent to Pearson <strong>ρ = 0</strong>. Uncorrelation alone does not force the joint probability law to factorize.</p></article>
+      </div>
+      <div class="derivation-panel l8-proof-panel"><div class="derivation-title"><span class="micro">PROOF · DISCRETE RANDOM VARIABLES</span><h3>Independence ⇒ E[XY] = E[X]E[Y]</h3><p>Assume independent X and Y with finite second moments, so the expectations and covariance are well defined.</p></div>
+        <div class="derivation-steps">
+          <div class="derivation-step"><span class="step-number">01</span><div><h4>Start from the joint expectation</h4><div class="equation equation-small">E[XY] = Σ<sub>x</sub>Σ<sub>y</sub> xy · P(X=x,Y=y)</div></div></div>
+          <div class="derivation-step"><span class="step-number">02</span><div><h4>Use independence</h4><div class="equation equation-small">= Σ<sub>x</sub>Σ<sub>y</sub> xy · P(X=x)P(Y=y)</div><p>The joint probability is the product of the marginals.</p></div></div>
+          <div class="derivation-step"><span class="step-number">03</span><div><h4>Separate the sums</h4><div class="equation equation-small">= [Σ<sub>x</sub>xP(X=x)] · [Σ<sub>y</sub>yP(Y=y)]<br>= E[X]E[Y]</div></div></div>
+          <div class="derivation-step"><span class="step-number">04</span><div><h4>Substitute in the covariance</h4><div class="equation equation-small">Cov(X,Y) = E[XY] − E[X]E[Y] = 0</div><p>With σ<sub>X</sub>, σ<sub>Y</sub> &gt; 0, it follows that <strong>ρ = 0</strong>. For continuous independent variables the same proof uses a double integral; the general result is expectation factorization.</p></div></div>
+        </div>
+      </div>
+      <div class="l8-counterexample"><div><span class="micro">COUNTEREXAMPLE TO THE CONVERSE</span><h3>Uncorrelated, but not independent.</h3><p>Take X uniformly distributed over {−2, −1, 0, 1, 2} and let <strong>Y = X²</strong>. The distribution is symmetric, so E[X] = 0 and E[XY] = E[X³] = 0; therefore Cov(X,Y) = 0 and r = 0. Yet Y is completely determined by X: knowing X = 2 forces Y = 4.</p><p><strong>Try it:</strong> choose “Curved dependency” in the lab. Its two regression lines are horizontal and vertical, even though the scatter plot traces a parabola.</p><button class="btn btn-primary btn-small" id="try-counterexample" type="button">Load the counterexample ↗</button></div><div class="counterexample-visual" aria-label="Parabolic points with zero correlation"><svg viewBox="0 0 390 260" role="img"><title>Parabolic dependency with zero correlation</title><g stroke="#30465e" stroke-width="1"><path d="M30 50H360M30 100H360M30 150H360M30 200H360M95 25V229M160 25V229M225 25V229M290 25V229"/></g><path d="M30 65Q195 360 360 65" fill="none" stroke="#65e6db" stroke-width="3" stroke-dasharray="7 8"/><g fill="#82eee0" stroke="#dbfff9" stroke-width="1.7"><circle cx="55" cy="83" r="6"/><circle cx="125" cy="177" r="6"/><circle cx="195" cy="216" r="6"/><circle cx="265" cy="177" r="6"/><circle cx="335" cy="83" r="6"/></g><g fill="#aec4d9" font-family="JetBrains Mono,monospace" font-size="12"><text x="190" y="251" text-anchor="middle">X: −2 … +2</text><text x="28" y="15">Y = X²</text></g></svg><strong>NONLINEAR DEPENDENCE · r = 0</strong></div></div>
+      <div class="notice"><span class="notice-symbol">ⓘ</span><div><strong>Population vs sample:</strong> independence of random variables implies <em>population</em> covariance zero; a finite random sample drawn from an independent distribution can still have a nonzero <em>sample</em> correlation by chance. The deterministic counterexample above illustrates the failure of the converse.</div></div>
+    </section>
+
+    <section class="methodology" id="conclusions"><div class="section-heading"><span class="section-count">CONCLUSIONS / WHAT TO REMEMBER</span><h2>Linear association is <span class="gradient-text">not the whole story.</span></h2><p>These relationships help us use statistics carefully and interpret the outputs of the regression laboratory.</p></div>
+      <div class="methodology-grid"><div><span class="method-index">01 / CORRELATION</span><h3>Magnitude &amp; sign</h3><p>Pearson r quantifies linear association. It is unitless and symmetric, but may miss curved patterns or be influenced by outliers.</p></div><div><span class="method-index">02 / REGRESSION</span><h3>Direction matters</h3><p>Predicting Y from X minimizes vertical squared errors. Predicting X from Y minimizes horizontal squared errors. The two fits cross at the data centroid.</p></div><div><span class="method-index">03 / INDEPENDENCE</span><h3>A stronger claim</h3><p>Independence implies zero covariance, not the reverse. Neither correlation nor regression alone is proof of a causal mechanism.</p></div></div>
+      <div class="sources"><h3>Further reading and verification</h3><div class="source-links"><a href="https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm" target="_blank" rel="noopener noreferrer">NIST · Linear least squares ↗</a><a href="https://online.stat.psu.edu/stat501/lesson/1" target="_blank" rel="noopener noreferrer">Penn State · Simple linear regression ↗</a><a href="https://en.wikipedia.org/wiki/Pearson_correlation_coefficient" target="_blank" rel="noopener noreferrer">Pearson coefficient ↗</a></div><p>Calculations and figures are computed locally in JavaScript without external statistical libraries. This educational activity uses ordinary least squares with an intercept and Pearson correlation for unweighted paired numerical data.</p></div>
+    </section>
+  </main>
+  <footer><div class="shell footer-row"><span><strong>STATISTICS.LAB</strong> · Samuele Tortora · 2344522</span><div><a href="../../index.html#homeworks">← All lessons</a><a href="#top">Back to top ↑</a></div><span>LESSON 08 / CORRELATION &amp; REGRESSION</span></div></footer>
+</body>
+</html>
