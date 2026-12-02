@@ -48,6 +48,13 @@ const HOMEWORKS = [
     description: 'Compare probability, almost sure, L² and distributional convergence; simulate sample means and the CLT. Then update priors using likelihoods, an intrusion detector and Beta–Binomial inference.',
     tags: ['Convergence', 'LLN', 'CLT', 'Square-root-n', 'Bayes theorem', 'Prior', 'Likelihood', 'Posterior'],
     url: 'homeworks/lesson-07/', short: '√n · P', mode: 'estimation', chapters: '02', accent: 'mint', artRef: 'CONVERGENCE + BAYES'
+  },
+  {
+    id: '08', topic: 'lesson8', eyebrow: 'LESSON 08 / CORRELATION & REGRESSION',
+    title: 'Correlation, Regression & Statistical Independence', summary: 'Two OLS lines, signed geometric mean of slopes and an independence proof.',
+    description: 'Explore covariance and Pearson r, derive both least-squares regression lines, verify r² = b(Y|X)·b(X|Y), and prove independence implies uncorrelation. Experiment on editable bivariate datasets.',
+    tags: ['Correlation','Pearson r','Regression','Least squares','Covariance','Independence','Geometric mean'],
+    url: 'homeworks/lesson-08/', short: 'r · ŷ', mode: 'estimation', chapters: '01', accent: 'violet', artRef: 'CORRELATION + OLS'
   }
 ];
 
