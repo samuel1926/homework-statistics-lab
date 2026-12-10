@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const S=require('./stats.js');
+const near=(a,b,tol=1e-10)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);
+near(S.gammaCDF(2,1,1.5),1-Math.exp(-3));near(S.gammaCDF(2,3,1.5),1-Math.exp(-3)*(1+3+4.5));assert.equal(S.gammaCDF(0,5,1),0);
+const sim=S.simulate(1.5,5,20000,42),w=S.moments(sim.waits),a=S.moments(sim.arrivals);
+assert.equal(sim.waits.length,100000);assert.equal(sim.arrivals.length,20000);near(w.mean,1/1.5,.015);near(w.variance,1/1.5**2,.025);near(a.mean,5/1.5,.05);near(a.variance,5/1.5**2,.09);assert.deepEqual(S.simulate(2,3,10,7),S.simulate(2,3,10,7));
+const sym=[-3,-2,-1,0,1,2,3].map(x=>[x,x*x]);let f=S.regression(sym);near(f.r,0);near(f.r22,1);near(f.c,1);near(f.gain,1);near(f.fittedR,1);f=S.regression(sym,true);near(f.r22,0);assert.equal(f.fittedR,null);
+f=S.regression(sym.map(([x])=>[x,1+2*x]));near(f.c,0);near(f.r21,1);near(f.r22,1);near(f.gain,0);
+f=S.regression([[0,2],[1,3],[2,5],[3,8],[4,9],[5,15],[6,17],[7,26]]);near(f.r22,f.r*f.r+f.gain);near(f.r21,f.r*f.r);near(f.r22,f.fittedR**2);assert.ok(f.r22>f.r21);f=S.regression([[1,4],[2,4],[3,4]]);assert.equal(f.r22,null);assert.equal(f.r,null);assert.throws(()=>S.regression([[1,2],[1,3],[2,4]]));assert.deepEqual(S.parsePairs('x,y\n1,2\n3;4\n5 6'),[[1,2],[3,4],[5,6]]);assert.throws(()=>S.parsePairs('1,2\n3,\n5,6'));
+console.log('Lesson 09: all probability and regression tests passed.');
