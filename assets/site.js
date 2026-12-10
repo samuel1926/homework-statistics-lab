@@ -55,6 +55,13 @@ const HOMEWORKS = [
     description: 'Explore covariance and Pearson r, derive both least-squares regression lines, verify r² = b(Y|X)·b(X|Y), and prove independence implies uncorrelation. Experiment on editable bivariate datasets.',
     tags: ['Correlation','Pearson r','Regression','Least squares','Covariance','Independence','Geometric mean'],
     url: 'homeworks/lesson-08/', short: 'r · ŷ', mode: 'estimation', chapters: '01', accent: 'violet', artRef: 'CORRELATION + OLS'
+  },
+  {
+    id: '09', topic: 'lesson9', eyebrow: 'LESSON 09 / POISSON & NONLINEAR REGRESSION',
+    title: 'Poisson Processes & Quadratic Regression', summary: 'Two exercises. Arrival-time laws and the geometry of R².',
+    description: 'Simulate Poisson arrivals, compare exponential and Erlang distributions with theory, and fit both quadratic regression directions. Investigate when R² equals Pearson r² on editable datasets.',
+    tags: ['Poisson','Exponential','Erlang','Gamma','Arrival times','Quadratic regression','Pearson r','R²','Least squares'],
+    url: 'homeworks/lesson-09/', short: 'λ · x²', mode: 'estimation', chapters: '02', accent: 'mint', artRef: 'POISSON + PARABOLA'
   }
 ];
 
